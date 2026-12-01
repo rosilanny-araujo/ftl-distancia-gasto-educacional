@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A distância que parece ineficiência</title>
+<meta name="description" content="Dados de satélite na avaliação do gasto educacional paulista. Projeto final do Future Tech Leaders Brasil 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --tinta:#1d1d1f; --suave:#5f6368; --linha:#e4e2dd; --fundo:#fbfaf7;
+    --azul:#0F4761; --roxo:#4617DE; --vermelho:#FE2E45; --areia:#f2eee6; --noite:#0b1d2a;
+  }
+  * { box-sizing:border-box; }
+  html { font-size:18px; scroll-behavior:smooth; }
+  body { margin:0; background:var(--fundo); color:var(--tinta); font-family:"Source Serif 4", Georgia, serif; line-height:1.65; }
+  a { color:var(--roxo); }
+  .sans { font-family:Inter, sans-serif; }
+
+  /* barra fixa */
+  nav { position:sticky; top:0; z-index:10; background:rgba(11,29,42,.92); backdrop-filter:blur(6px); }
+  nav .dentro { max-width:1120px; margin:0 auto; padding:.65rem 1.5rem; display:flex; gap:1.4rem; align-items:center; overflow-x:auto; }
+  nav a { font-family:Inter, sans-serif; font-size:.74rem; color:#cfd8de; text-decoration:none; white-space:nowrap; }
+  nav a:hover { color:#fff; }
+  nav .marca { color:#fff; font-weight:700; margin-right:auto; letter-spacing:.04em; }
+
+  /* capa */
+  .capa { position:relative; min-height:min(88vh, 760px); display:flex; align-items:flex-end; color:#fff;
+          background:url("capa.jpg") center/cover no-repeat; }
+  .capa::before { content:""; position:absolute; inset:0;
+          background:linear-gradient(180deg, rgba(11,29,42,.15) 0%, rgba(11,29,42,.55) 45%, rgba(11,29,42,.95) 100%); }
+  .capa .dentro { position:relative; max-width:1120px; margin:0 auto; padding:0 1.5rem 4.2rem; width:100%; }
+  .selo { display:inline-block; font-family:Inter, sans-serif; font-size:.7rem; font-weight:700; letter-spacing:.14em;
+          text-transform:uppercase; background:var(--roxo); padding:.35rem .75rem; border-radius:3px; }
+  .capa h1 { font-size:3.6rem; line-height:1.05; font-weight:700; margin:1.1rem 0 .7rem; max-width:820px; }
+  .capa .sub { font-size:1.4rem; font-style:italic; color:#e3e9ed; margin:0 0 1.6rem; max-width:720px; }
+  .capa .autor { font-family:Inter, sans-serif; font-size:.85rem; color:#cfd8de; }
+  .botoes { margin-top:1.6rem; display:flex; gap:.7rem; flex-wrap:wrap; }
+  .botoes a { font-family:Inter, sans-serif; font-size:.8rem; font-weight:600; text-decoration:none; color:#fff;
+              border:1px solid rgba(255,255,255,.55); border-radius:999px; padding:.5rem 1.05rem; }
+  .botoes a.principal { background:var(--vermelho); border-color:var(--vermelho); }
+  .botoes a:hover { background:#fff; color:var(--noite); border-color:#fff; }
+  .credito { position:absolute; right:1.2rem; bottom:.8rem; font-family:Inter, sans-serif; font-size:.62rem; color:rgba(255,255,255,.6); }
+
+  /* seções */
+  section { max-width:1120px; margin:0 auto; padding:4.5rem 1.5rem 1rem; }
+  .coluna { max-width:680px; }
+  .num { font-family:Inter, sans-serif; font-size:.78rem; font-weight:700; color:var(--roxo); letter-spacing:.14em; }
+  h2 { font-size:2.1rem; line-height:1.15; font-weight:700; margin:.35rem 0 1.1rem; }
+  p { margin:0 0 1.05rem; }
+  .pergunta { font-size:1.75rem; line-height:1.3; font-style:italic; color:var(--azul);
+              border-left:4px solid var(--vermelho); padding:.2rem 0 .2rem 1.3rem; margin:1.6rem 0 2rem; }
+
+  .duas { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin:2rem 0 1rem; }
+  .cartao { background:#fff; border:1px solid var(--linha); border-radius:10px; padding:1.3rem 1.4rem; }
+  .cartao h3 { font-family:Inter, sans-serif; font-size:.8rem; letter-spacing:.1em; text-transform:uppercase; margin:0 0 .5rem; }
+  .cartao p { margin:0; font-size:.95rem; }
+  .cartao.a h3 { color:var(--azul); } .cartao.a { border-top:4px solid var(--azul); }
+  .cartao.b h3 { color:var(--vermelho); } .cartao.b { border-top:4px solid var(--vermelho); }
+
+  .com-nota { display:grid; grid-template-columns:minmax(0, 700px) 1fr; gap:2.4rem; align-items:center; margin:1.5rem 0; }
+  figure { margin:0; background:#fff; border-radius:10px; padding:.9rem; box-shadow:0 10px 30px rgba(11,29,42,.08); }
+  figure img { width:100%; height:auto; display:block; border-radius:6px; }
+  figcaption { font-family:Inter, sans-serif; font-size:.74rem; color:var(--suave); margin-top:.65rem; line-height:1.5; }
+  .nota { font-size:1rem; color:var(--tinta); border-left:3px solid var(--roxo); padding-left:1rem; }
+  .nota b { color:var(--roxo); }
+
+  /* faixa de números */
+  .faixa { background:var(--noite); color:#fff; margin:3.5rem 0 0; }
+  .faixa .dentro { max-width:1120px; margin:0 auto; padding:3.5rem 1.5rem; }
+  .faixa .rotulo { font-family:Inter, sans-serif; font-size:.78rem; font-weight:700; letter-spacing:.14em; color:#a99bff; }
+  .faixa h2 { color:#fff; max-width:760px; }
+  .numeros { display:grid; grid-template-columns:repeat(3, 1fr); gap:1.4rem; margin-top:2rem; }
+  .numero { border-top:2px solid rgba(255,255,255,.25); padding-top:1rem; }
+  .numero b { display:block; font-size:4rem; line-height:1; font-weight:700; color:#fff; }
+  .numero b em { font-style:normal; color:var(--vermelho); }
+  .numero span { display:block; margin-top:.6rem; font-family:Inter, sans-serif; font-size:.84rem; color:#cfd8de; line-height:1.5; }
+  .faixa .rodape { font-family:Inter, sans-serif; font-size:.74rem; color:#93a3ae; margin-top:2rem; }
+
+  .checagens { list-style:none; padding:0; margin:1.5rem 0; display:grid; gap:.8rem; }
+  .checagens li { background:var(--areia); border-radius:8px; padding:.8rem 1rem .8rem 2.6rem; position:relative; font-size:.95rem; }
+  .checagens li::before { content:"✓"; position:absolute; left:1rem; top:.75rem; color:var(--roxo); font-weight:700; font-family:Inter, sans-serif; }
+
+  .passos { counter-reset:p; list-style:none; padding:0; display:grid; grid-template-columns:repeat(3, 1fr); gap:1.2rem; margin:1.5rem 0; }
+  .passos li { counter-increment:p; background:#fff; border:1px solid var(--linha); border-radius:10px; padding:1.2rem 1.3rem; font-size:.95rem; }
+  .passos li::before { content:counter(p, decimal-leading-zero); display:block; font-family:Inter, sans-serif; font-weight:700; font-size:1.5rem; color:var(--vermelho); margin-bottom:.4rem; }
+
+  table { border-collapse:collapse; width:100%; font-size:.9rem; margin:1rem 0 1.5rem; }
+  th, td { text-align:left; padding:.55rem .7rem; border-bottom:1px solid var(--linha); vertical-align:top; }
+  th { font-family:Inter, sans-serif; font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; color:var(--suave); }
+  .refs { padding-left:1.1rem; } .refs li { font-size:.86rem; margin-bottom:.5rem; }
+
+  footer { background:var(--noite); color:#93a3ae; margin-top:4rem; }
+  footer .dentro { max-width:1120px; margin:0 auto; padding:2rem 1.5rem; font-family:Inter, sans-serif; font-size:.76rem; display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+  footer a { color:#fff; }
+
+  @media (max-width:900px) {
+    html { font-size:17px; }
+    .capa h1 { font-size:2.4rem; } .capa .sub { font-size:1.15rem; }
+    .com-nota, .duas, .numeros, .passos { grid-template-columns:1fr; }
+    .numero b { font-size:3rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="dentro">
+  <a class="marca" href="#">FTL Brasil 2026</a>
+  <a href="#pergunta">Pergunta</a>
+  <a href="#problema">Problema</a>
+  <a href="#resultados">Resultados</a>
+  <a href="#satelite">Satélite</a>
+  <a href="#proximos">Próximos passos</a>
+  <a href="#dados">Dados</a>
+</div></nav>
+
+<header class="capa">
+  <div class="dentro">
+    <span class="selo">Future Tech Leaders Brasil · Space Tech Bootcamp 2026</span>
+    <h1>A distância que parece ineficiência</h1>
+    <p class="sub">Dados de satélite na avaliação do gasto educacional paulista</p>
+    <div class="autor">Rosilanny Carvalho Araujo · MECAI, ICMC/USP</div>
+    <div class="botoes">
+      <a class="principal" href="proposta.pdf">Proposta (PDF)</a>
+      <a href="apresentacao.pdf">Apresentação (PDF)</a>
+      <a href="ftl_colab.py">Código</a>
+      <a href="https://github.com/rosilanny-araujo/ftl-distancia-gasto-educacional">Repositório</a>
+    </div>
+  </div>
+  <div class="credito">Marabá Paulista (SP), Sentinel-2 L2A, jun. a ago. de 2026</div>
+</header>
+
+<section id="pergunta">
+  <div class="coluna">
+    <div class="num">01 · PERGUNTA</div>
+    <p class="pergunta">A fronteira de gasto confunde dispersão territorial com ineficiência?</p>
+    <p>A dissertação estima a eficiência do gasto por aluno no Ensino Fundamental I (1º ao 5º ano) de 606 municípios paulistas, com uma fronteira estocástica bayesiana hierárquica e os ciclos de 2023 e 2025.</p>
+  </div>
+  <div class="duas">
+    <div class="cartao a"><h3>Custo da distância</h3><p>Transporte escolar e escolas pequenas espalhadas pelo território. É um custo que o município não controla.</p></div>
+    <div class="cartao b"><h3>Ineficiência</h3><p>Gasto acima do necessário para o mesmo resultado. É o que a fronteira de gasto quer medir.</p></div>
+  </div>
+  <p class="coluna">O modelo atual não separa os dois casos, pois nenhuma variável mede como a população se distribui no território.</p>
+</section>
+
+<section id="problema">
+  <div class="num">02 · ONDE O PROBLEMA APARECE</div>
+  <h2>Um agrupamento rural no oeste do estado</h2>
+  <div class="com-nota">
+    <figure>
+      <img src="lisa_fronteiras.png" alt="Mapa LISA das fronteiras de Ideb e de gasto">
+      <figcaption>Agrupamentos locais (LISA) das fronteiras de Ideb (a) e de gasto (b), modelo final da dissertação. O projeto trata do painel (b).</figcaption>
+    </figure>
+    <div class="nota">
+      <p>No painel (b), o <b>Pontal do Paranapanema</b> aparece como um agrupamento de municípios com gasto acima do esperado. É uma região extensa e rural.</p>
+      <p>O <b>eixo Campinas-Jundiaí</b> também tem gasto acima do esperado, mas é denso. Ele serve de contraste.</p>
+    </div>
+  </div>
+</section>
+
+<div class="faixa" id="resultados"><div class="dentro">
+  <div class="rotulo">03 · RESULTADOS PRELIMINARES</div>
+  <h2>A densidade demográfica, uma medida simples, já indica o efeito</h2>
+  <div class="numeros">
+    <div class="numero"><b>2<em>×</em></b><span>a chance de gasto acima do esperado no quartil menos denso (19,1% contra 10,6%)</span></div>
+    <div class="numero"><b>½</b><span>a chance de gasto abaixo do esperado no quartil menos denso (11,8% contra 21,5%)</span></div>
+    <div class="numero"><b>13<em>%</em></b><span>da ineficiência estimada nos municípios menos densos vem da dispersão (5% no estado)</span></div>
+  </div>
+  <div class="rodape">Os 13% vêm de um ajuste em duas etapas, que tende a subestimar o efeito.</div>
+</div></div>
+
+<section>
+  <div class="com-nota">
+    <figure>
+      <img src="eficiencia_por_densidade.png" alt="Eficiência de gasto por densidade demográfica">
+      <figcaption>Eficiência de gasto dos 606 municípios por densidade demográfica (escala log). A linha preta mostra a média por decil de densidade.</figcaption>
+    </figure>
+    <div class="nota">
+      <p>A eficiência de gasto <b>cai nas duas pontas</b> da densidade.</p>
+      <p>Na ponta rural, o padrão é compatível com o custo de dispersão. Na ponta urbana, a dispersão não explica o gasto.</p>
+    </div>
+  </div>
+  <ul class="checagens coluna">
+    <li>O padrão se mantém dentro das mesorregiões (p = 0,002).</li>
+    <li>A eficiência de Ideb não varia com a densidade (p = 0,13). A dispersão aumenta o gasto, mas não piora o resultado.</li>
+    <li>A precisão da classificação não muda com a densidade (largura do HDI de 89%, p = 0,46).</li>
+  </ul>
+</section>
+
+<section id="satelite">
+  <div class="num">04 · O QUE O SATÉLITE MOSTRA</div>
+  <h2>A densidade é uma média. A imagem mostra onde as pessoas estão.</h2>
+  <div class="com-nota">
+    <figure>
+      <img src="satelite_marabapaulista_vinhedo.jpg" alt="Imagens Sentinel-2 de Marabá Paulista e Vinhedo">
+      <figcaption>Marabá Paulista e Vinhedo, Sentinel-2 L2A em cor natural (junho a agosto de 2026).</figcaption>
+    </figure>
+    <div class="nota">
+      <p><b>Marabá Paulista</b> tem área grande e pouca ocupação. <b>Vinhedo</b> tem ocupação urbana contínua.</p>
+      <p>Os dois aparecem com gasto acima do esperado, por motivos diferentes.</p>
+    </div>
+  </div>
+  <div class="com-nota">
+    <figure>
+      <img src="satelite_pares.jpg" alt="Pares de municípios com mesma densidade e área e classificação de gasto oposta">
+      <figcaption>Pares com densidade e área parecidas e classificação de gasto oposta.</figcaption>
+    </figure>
+    <div class="nota">
+      <p><b>Potirendaba</b> e <b>Nazaré Paulista</b> têm a mesma densidade e a mesma área.</p>
+      <p>Potirendaba concentra a população na sede e tem eficiência de 0,94. Nazaré Paulista tem ocupação espalhada e eficiência de 0,51.</p>
+    </div>
+  </div>
+</section>
+
+<section id="proximos">
+  <div class="num">05 · PRÓXIMOS PASSOS</div>
+  <h2>Da imagem para o modelo</h2>
+  <ol class="passos">
+    <li>Métrica de fragmentação urbana por município (fração urbanizada e número de manchas urbanas), a partir do MapBiomas.</li>
+    <li>Localização das escolas (rural ou urbana, do Censo Escolar) como variável de contexto.</li>
+    <li>Reestimação da fronteira de gasto com essas medidas e comparação das classificações.</li>
+  </ol>
+</section>
+
+<section id="dados">
+  <div class="coluna">
+    <div class="num">06 · DADOS E REFERÊNCIAS</div>
+    <table>
+      <tr><th>Dado</th><th>Fonte</th></tr>
+      <tr><td>Eficiência de gasto, faixas e LISA</td><td>Modelo final da dissertação (INEP, Finbra/Tesouro Nacional, IBGE)</td></tr>
+      <tr><td>População e malha municipal</td><td>IBGE</td></tr>
+      <tr><td>Imagens Sentinel-2 L2A</td><td>Copernicus, pelo catálogo STAC do Microsoft Planetary Computer</td></tr>
+      <tr><td>Cobertura e uso do solo</td><td>MapBiomas (próximo passo)</td></tr>
+    </table>
+    <ul class="refs">
+      <li>GREENE, W. Reconsidering heterogeneity in panel data estimators of the stochastic frontier model. <i>Journal of Econometrics</i>, v. 126, n. 2, p. 269-303, 2005.</li>
+      <li>HENDERSON, J. V.; STOREYGARD, A.; WEIL, D. N. Measuring economic growth from outer space. <i>American Economic Review</i>, v. 102, n. 2, p. 994-1028, 2012.</li>
+      <li>JEAN, N. et al. Combining satellite imagery and machine learning to predict poverty. <i>Science</i>, v. 353, n. 6301, p. 790-794, 2016.</li>
+      <li>SOUZA, C. M. et al. Reconstructing three decades of land use and land cover changes in Brazilian biomes with Landsat archive and Earth Engine. <i>Remote Sensing</i>, v. 12, n. 17, 2735, 2020.</li>
+    </ul>
+  </div>
+</section>
+
+<footer><div class="dentro">
+  <span>Projeto final do Future Tech Leaders Brasil, Space Tech Bootcamp 2026. Rosilanny Carvalho Araujo.</span>
+  <a href="https://github.com/rosilanny-araujo/ftl-distancia-gasto-educacional">Código no GitHub</a>
+</div></footer>
+
+</body>
+</html>
