@@ -20,11 +20,11 @@ A densidade demográfica já indica esse efeito:
 - A precisão da classificação não muda com a densidade (largura do HDI de 89%: Kruskal-Wallis p = 0,46).
 - Nos municípios menos densos, cerca de 13% da ineficiência estimada corresponde ao custo da dispersão (5% no estado). A estimativa vem de um ajuste em duas etapas, que tende a subestimar o efeito.
 
-![Eficiência de gasto por densidade demográfica](figuras/eficiencia_por_densidade.png)
+![Eficiência de gasto por densidade demográfica](eficiencia_por_densidade.png)
 
 As imagens de satélite mostram essa diferença. Potirendaba e Nazaré Paulista têm a mesma densidade e a mesma área, mas a ocupação concentrada na sede do primeiro contrasta com a ocupação espalhada do segundo, e as eficiências de gasto são 0,94 e 0,51.
 
-![Pares de municípios por satélite](figuras/satelite_pares.jpg)
+![Pares de municípios por satélite](satelite_pares.jpg)
 
 ## Próximos passos
 
@@ -32,17 +32,20 @@ As imagens de satélite mostram essa diferença. Potirendaba e Nazaré Paulista 
 2. Localização das escolas (rural ou urbana, do Censo Escolar) como variável de contexto.
 3. Reestimação da fronteira de gasto com essas medidas e comparação das classificações.
 
-## Estrutura do repositório
+## Arquivos
 
-```
-docs/       proposta e apresentação em PDF
-figuras/    gráfico, mapa LISA e imagens Sentinel-2
-codigo/     ftl_colab.py, a seção FTL do notebook do Colab (etapas FTL 1 a FTL 10)
-```
+| Arquivo | Conteúdo |
+|---|---|
+| `proposta.pdf` | Proposta do projeto |
+| `apresentacao.pdf` | Apresentação |
+| `ftl_colab.py` | Seção FTL do notebook do Colab (etapas FTL 1 a FTL 10) |
+| `eficiencia_por_densidade.png` | Gráfico da eficiência de gasto por quartil de densidade |
+| `lisa_fronteiras.png` | Mapa LISA da fronteira de gasto |
+| `satelite_marabapaulista_vinhedo.jpg`, `satelite_pares.jpg` | Imagens Sentinel-2 |
 
 ## Como reproduzir
 
-O código roda no Google Colab, na ordem das etapas FTL 1 a FTL 10 de `codigo/ftl_colab.py`.
+O código roda no Google Colab, na ordem das etapas FTL 1 a FTL 10 de `ftl_colab.py`.
 
 1. Instale os pacotes extras: `pip install pystac-client planetary-computer odc-stac`.
 2. Monte o Google Drive e ajuste a variável `PASTA` para a pasta com os resultados do modelo de gasto.
