@@ -64,6 +64,14 @@
   figure { margin:0; background:#fff; border-radius:10px; padding:.9rem; box-shadow:0 10px 30px rgba(11,29,42,.08); }
   figure img { width:100%; height:auto; display:block; border-radius:6px; }
   figcaption { font-family:Inter, sans-serif; font-size:.74rem; color:var(--suave); margin-top:.65rem; line-height:1.5; }
+  .grafico { position:relative; }
+  .g-titulo { font-family:Inter, sans-serif; font-weight:600; font-size:.92rem; margin:.3rem .3rem .5rem; }
+  .g-legenda { font-family:Inter, sans-serif; font-size:.74rem; color:var(--suave); display:flex; gap:.3rem 1.2rem; flex-wrap:wrap; margin:0 .3rem .4rem; line-height:1.4; }
+  .g-legenda i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:.4rem; vertical-align:-1px; }
+  #g-quartis { width:100%; height:auto; display:block; }
+  #g-quartis text { font-family:Inter, sans-serif; }
+  .g-dica { position:absolute; pointer-events:none; background:var(--noite); color:#fff; font-family:Inter, sans-serif; font-size:.74rem;
+            padding:.4rem .6rem; border-radius:5px; opacity:0; transition:opacity .12s; white-space:nowrap; }
   .nota { font-size:1rem; color:var(--tinta); border-left:3px solid var(--roxo); padding-left:1rem; }
   .nota b { color:var(--roxo); }
 
@@ -173,12 +181,16 @@
 
 <section>
   <div class="com-nota">
-    <figure>
-      <img src="eficiencia_por_densidade.png" alt="Eficiência de gasto por densidade demográfica">
-      <figcaption>Eficiência de gasto dos 606 municípios por densidade demográfica (escala log). A linha preta mostra a média por decil de densidade.</figcaption>
+    <figure class="grafico">
+      <div class="g-titulo">Municípios com gasto fora do esperado, por quartil de densidade</div>
+      <div class="g-legenda"><span><i style="background:#E8364B"></i>Gasto acima do esperado (faixa Baixa)</span><span><i style="background:#2F6FB0"></i>Gasto abaixo do esperado (faixa Alta)</span></div>
+      <svg id="g-quartis" viewBox="0 0 680 330" role="img" aria-label="Percentual de municípios nas faixas Baixa e Alta de eficiência de gasto por quartil de densidade"></svg>
+      <div id="g-dica" class="g-dica"></div>
+      <figcaption>Percentual dos municípios de cada quartil de densidade demográfica (cerca de 151 municípios por quartil). Q1 reúne os municípios menos densos e Q4 os mais densos.</figcaption>
     </figure>
     <div class="nota">
-      <p>A eficiência de gasto <b>cai nas duas pontas</b> da densidade.</p>
+      <p>As <b>duas pontas</b> da densidade concentram mais gasto acima do esperado.</p>
+      <p>No Q1, o gasto acima do esperado chega a 19,1% e o gasto abaixo do esperado cai para 11,8%.</p>
       <p>Na ponta rural, o padrão é compatível com o custo de dispersão. Na ponta urbana, a dispersão não explica o gasto.</p>
     </div>
   </div>
@@ -248,5 +260,51 @@
   <a href="https://github.com/rosilanny-araujo/ftl-distancia-gasto-educacional">Código no GitHub</a>
 </div></footer>
 
+<script>
+(function () {
+  var dados = [
+    {q:"Q1", sub:"menos denso", baixa:19.1, alta:11.8},
+    {q:"Q2", sub:"", baixa:9.3, alta:23.8},
+    {q:"Q3", sub:"", baixa:11.9, alta:19.2},
+    {q:"Q4", sub:"mais denso", baixa:16.5, alta:20.4}
+  ];
+  var svg = document.getElementById("g-quartis"), dica = document.getElementById("g-dica");
+  if (!svg) return;
+  var NS = "http://www.w3.org/2000/svg", X0 = 48, X1 = 668, Y0 = 20, Y1 = 270, MAX = 25;
+  var y = function (v) { return Y1 - (v / MAX) * (Y1 - Y0); };
+  function el(tag, at, txt) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt) e.textContent = txt; svg.appendChild(e); return e; }
+  [0, 5, 10, 15, 20, 25].forEach(function (v) {
+    el("line", {x1:X0, x2:X1, y1:y(v), y2:y(v), stroke: v ? "#ece9e3" : "#b9b6af", "stroke-width":1});
+    el("text", {x:X0 - 8, y:y(v) + 4, "text-anchor":"end", "font-size":11, fill:"#5f6368"}, v + "%");
+  });
+  var grupo = (X1 - X0) / 4, larg = 46, gap = 2;
+  function barra(x, v, cor, rot, q) {
+    var h = Y1 - y(v), r = Math.min(4, h);
+    var d = "M" + x + "," + Y1 + "V" + (y(v) + r) + "Q" + x + "," + y(v) + " " + (x + r) + "," + y(v) +
+            "H" + (x + larg - r) + "Q" + (x + larg) + "," + y(v) + " " + (x + larg) + "," + (y(v) + r) + "V" + Y1 + "Z";
+    var b = el("path", {d:d, fill:cor});
+    el("text", {x:x + larg / 2, y:y(v) - 6, "text-anchor":"middle", "font-size":11.5, "font-weight":600, fill:"#1d1d1f"}, String(v).replace(".", ",") + "%");
+    var alvo = el("rect", {x:x - 4, y:Y0, width:larg + 8, height:Y1 - Y0, fill:"transparent"});
+    alvo.addEventListener("mousemove", function (ev) {
+      var cx = svg.parentNode.getBoundingClientRect();
+      dica.innerHTML = "<b>" + q + "</b> · " + rot + ": " + String(v).replace(".", ",") + "%";
+      dica.style.left = (ev.clientX - cx.left + 12) + "px"; dica.style.top = (ev.clientY - cx.top - 30) + "px"; dica.style.opacity = 1;
+      b.setAttribute("opacity", .85);
+    });
+    alvo.addEventListener("mouseleave", function () { dica.style.opacity = 0; b.setAttribute("opacity", 1); });
+  }
+  dados.forEach(function (d, i) {
+    var cx = X0 + grupo * i + grupo / 2;
+    if (i === 0 || i === 3) el("rect", {x:X0 + grupo * i + 6, y:Y0 - 8, width:grupo - 12, height:Y1 - Y0 + 8, fill:"#f6f1f2", rx:6});
+  });
+  dados.forEach(function (d, i) {
+    var cx = X0 + grupo * i + grupo / 2;
+    barra(cx - larg - gap / 2, d.baixa, "#E8364B", "gasto acima do esperado", d.q);
+    barra(cx + gap / 2, d.alta, "#2F6FB0", "gasto abaixo do esperado", d.q);
+    el("text", {x:cx, y:Y1 + 20, "text-anchor":"middle", "font-size":12.5, "font-weight":600, fill:"#1d1d1f"}, d.q);
+    if (d.sub) el("text", {x:cx, y:Y1 + 36, "text-anchor":"middle", "font-size":11, fill:"#5f6368"}, d.sub);
+  });
+})();
+</script>
 </body>
 </html>
