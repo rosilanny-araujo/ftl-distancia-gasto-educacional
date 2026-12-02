@@ -5,6 +5,20 @@
 Projeto final do Future Tech Leaders Brasil, Space Tech Bootcamp 2026.
 Autora: Rosilanny Carvalho Araujo.
 
+<p align="center">
+  <a href="https://rosilanny-araujo.github.io/ftl-distancia-gasto-educacional/">
+    <img src="capa.jpg" alt="Imagem Sentinel-2 de Marabá Paulista. Clique para abrir a página do projeto" width="100%">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://rosilanny-araujo.github.io/ftl-distancia-gasto-educacional/"><img src="https://img.shields.io/badge/P%C3%A1gina%20do%20projeto-abrir-4617DE?style=for-the-badge" alt="Página do projeto"></a>
+  <a href="proposta.pdf"><img src="https://img.shields.io/badge/Proposta-PDF-0F4761?style=for-the-badge" alt="Proposta"></a>
+  <a href="apresentacao.pdf"><img src="https://img.shields.io/badge/Apresenta%C3%A7%C3%A3o-PDF-0F4761?style=for-the-badge" alt="Apresentação"></a>
+</p>
+
+> **Página do projeto:** https://rosilanny-araujo.github.io/ftl-distancia-gasto-educacional/
+
 ## Pergunta
 
 A fronteira de gasto confunde dispersão territorial com ineficiência?
@@ -38,6 +52,7 @@ As imagens de satélite mostram essa diferença. Potirendaba e Nazaré Paulista 
 |---|---|
 | `proposta.pdf` | Proposta do projeto |
 | `apresentacao.pdf` | Apresentação |
+| `index.html`, `capa.jpg` | Página do projeto (GitHub Pages) |
 | `ftl_colab.py` | Seção FTL do notebook do Colab (etapas FTL 1 a FTL 10) |
 | `eficiencia_por_densidade.png` | Gráfico da eficiência de gasto por quartil de densidade |
 | `lisa_fronteiras.png` | Mapa LISA da fronteira de gasto |
